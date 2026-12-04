@@ -1,0 +1,89 @@
+<div class="bar">
+  <a class="back" [routerLink]="['/jour', date()]"><app-icon name="back" /> <span>Tout l’horaire</span></a>
+</div>
+
+<app-day-strip class="strip" [days]="days()" [selected]="date()" [marked]="workDays()" (pick)="pickDay($event)" />
+
+@if (loading()) {
+  <div class="hero sk"></div>
+} @else if (failed()) {
+  <div class="card msg">Impossible de charger cette journée.</div>
+} @else {
+  <header class="hero">
+    <div class="hero-top">
+      <span class="pill">{{ rel() }}</span>
+      @if (person(); as p) { @if (p.mat) { <span class="mat">#{{ p.mat }}</span> } }
+    </div>
+    <div class="who">
+      <app-avatar [name]="person()?.name || knownName() || id()" [size]="56" />
+      <div>
+        <h1>{{ person()?.name || knownName() || id() }}</h1>
+        <p class="date">{{ long() }}</p>
+      </div>
+    </div>
+    @if (person(); as p) {
+      <div class="hero-stat">
+        <span class="n">{{ p.a.length }}</span>
+        <span>affectation{{ p.a.length > 1 ? 's' : '' }}<br /><small>{{ p.a[0].label }}</small></span>
+      </div>
+    }
+  </header>
+
+  <label class="remember" [class.on]="remembered()">
+    <input type="checkbox" [checked]="remembered()" (change)="toggleRemember($any($event.target).checked)" />
+    <span class="box"><app-icon name="check" [size]="16" /></span>
+    <span class="txt">
+      <b>Se souvenir de moi sur cet appareil</b>
+      <small>
+        @if (justSaved()) { C’est noté ! La prochaine fois, l’app ouvrira directement ton horaire. }
+        @else if (remembered()) { L’app ouvre directement ton horaire le plus récent. }
+        @else { La prochaine fois, l’app t’amènera directement à ton horaire. }
+      </small>
+    </span>
+  </label>
+
+  @if (person(); as p) {
+    <div class="cards">
+      @for (a of p.a; track $index) {
+        <article class="task">
+          <div class="task-head">
+            <h2>{{ a.label }}</h2>
+            @if (a.role) {
+              <span class="tag" [class.chef]="a.role === 'chef'">{{ a.role === 'chef' ? 'Chef d’équipe' : 'Coéquipier' }}</span>
+            }
+          </div>
+
+          <dl class="facts">
+            @if (a.fn) { <div><dt><app-icon name="badge" [size]="16" /> Fonction</dt><dd>{{ a.fn }}</dd></div> }
+            @if (a.veh) { <div><dt><app-icon name="truck" [size]="16" /> Véhicule</dt><dd>{{ a.veh }}</dd></div> }
+            @if (a.cm) { <div><dt><app-icon name="user" [size]="16" /> Contremaître</dt><dd>{{ a.cm }}</dd></div> }
+            @if (a.zone && a.zone !== a.label) { <div><dt><app-icon name="map" [size]="16" /> Secteur</dt><dd>{{ a.zone }}</dd></div> }
+          </dl>
+
+          @if (a.chef || a.mates?.length) {
+            <div class="team">
+              <h3><app-icon name="users" [size]="16" /> Ton équipe</h3>
+              <ul>
+                @if (a.chef; as c) {
+                  <li><app-avatar [name]="c.name" [size]="34" /><span><b>{{ c.name }}</b><small>Chef d’équipe · {{ c.fn }}</small></span></li>
+                }
+                @for (m of a.mates; track m.name) {
+                  <li><app-avatar [name]="m.name" [size]="34" /><span><b>{{ m.name }}</b><small>Coéquipier · {{ m.fn }}</small></span></li>
+                }
+              </ul>
+            </div>
+          }
+
+          @if (a.note) {
+            <p class="note"><app-icon name="note" [size]="16" /> {{ a.note }}</p>
+          }
+        </article>
+      }
+    </div>
+  } @else {
+    <div class="card msg">
+      <b>Pas d’affectation ce jour-là.</b>
+      <span>Choisis un autre jour marqué d’un point jaune.</span>
+    </div>
+  }
+}

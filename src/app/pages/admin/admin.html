@@ -1,0 +1,56 @@
+<div class="wrap">
+  <a class="back" routerLink="/"><app-icon name="back" /> Retour à l’horaire</a>
+  <h1 class="title">Espace <span>administrateur</span></h1>
+
+  @switch (user()) {
+    @case (undefined) {
+      <div class="card center"><span class="spin"></span></div>
+    }
+    @case (null) {
+      <form class="card form" (submit)="$event.preventDefault(); login(email.value, pw.value)">
+        <label>Courriel<input #email type="email" autocomplete="username" required /></label>
+        <label>Mot de passe<input #pw type="password" autocomplete="current-password" required /></label>
+        <button class="btn btn-dark" type="submit" [disabled]="busy()">
+          @if (busy()) { <span class="spin"></span> } @else { Se connecter }
+        </button>
+        @if (loginError()) { <p class="err">{{ loginError() }}</p> }
+      </form>
+    }
+    @default {
+      <div class="who card">
+        <span>Connecté : <b>{{ user()?.email }}</b></span>
+        <button class="btn btn-ghost btn-sm" (click)="logout()"><app-icon name="logout" [size]="16" /> Se déconnecter</button>
+      </div>
+
+      <label
+        class="drop"
+        [class.over]="dragging()"
+        [class.busy]="busy()"
+        (dragover)="$event.preventDefault(); dragging.set(true)"
+        (dragleave)="dragging.set(false)"
+        (drop)="onDrop($event)"
+      >
+        <input #file type="file" accept=".xlsx,.xlsm" (change)="onPick(file)" [disabled]="busy()" />
+        <span class="ico">@if (busy()) { <span class="spin"></span> } @else { <app-icon name="upload" [size]="26" /> }</span>
+        <b>Publier le fichier Excel de la semaine</b>
+        <small>Glisse le fichier ici ou touche pour le choisir. Chaque onglet avec une date en case Q1 devient une journée.</small>
+      </label>
+
+      @if (status(); as s) {
+        <p class="status" [class]="s.kind">{{ s.text }}</p>
+      }
+
+      @if (published().length) {
+        <ul class="done">
+          @for (p of published(); track p.date) {
+            <li>
+              <span class="ok"><app-icon name="check" [size]="16" /></span>
+              <span class="d">{{ long(p.date) }}</span>
+              <span class="c">{{ p.count }} employés</span>
+            </li>
+          }
+        </ul>
+      }
+    }
+  }
+</div>

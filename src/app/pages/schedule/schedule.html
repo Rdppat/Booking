@@ -1,0 +1,95 @@
+<aside class="list-pane">
+  <h1 class="title">Horaire <span>du jour</span></h1>
+
+  @if (remember.user(); as me) {
+    <button class="me card-dark" (click)="openMine()" [disabled]="opening()">
+      <app-avatar [name]="me.name" [size]="44" />
+      <span class="me-txt">
+        <small>Mon horaire</small>
+        <b>{{ me.name }}</b>
+      </span>
+      <span class="go">@if (opening()) { <span class="spin"></span> } @else { <app-icon name="next" /> }</span>
+    </button>
+    @if (notFound()) {
+      <p class="hint">Aucun horaire publié récemment pour {{ me.name }}.</p>
+    }
+  }
+
+  @switch (state()) {
+    @case ('empty') {
+      <div class="card msg">Aucun horaire publié pour le moment.</div>
+    }
+    @case ('error') {
+      <div class="card msg">
+        Impossible de charger l’horaire.
+        <button class="btn btn-dark btn-sm" (click)="retry()">Réessayer</button>
+      </div>
+    }
+    @default {
+      <app-day-strip [days]="days()" [selected]="date()" (pick)="pickDay($event)" />
+
+      <div class="summary">
+        <div>
+          <small>{{ relative() }}</small>
+          <div class="big">{{ people().length }}<span> employés</span></div>
+        </div>
+        <div class="zones-count">
+          <b>{{ zones().length }}</b>
+          <small>secteurs</small>
+        </div>
+      </div>
+
+      <label class="search">
+        <app-icon name="search" [size]="18" />
+        <input
+          type="search"
+          placeholder="Tape ton nom ou matricule"
+          autocomplete="off"
+          [value]="query()"
+          (input)="query.set($any($event.target).value)"
+        />
+      </label>
+
+      @if (zones().length > 1) {
+        <div class="chips" role="group" aria-label="Filtrer par secteur">
+          <button class="chip" [class.on]="!zone()" (click)="zone.set('')">Tous</button>
+          @for (z of zones(); track z) {
+            <button class="chip" [class.on]="zone() === z" (click)="zone.set(zone() === z ? '' : z)">{{ z }}</button>
+          }
+        </div>
+      }
+
+      @if (state() === 'loading') {
+        <div class="skeleton">
+          @for (i of [1, 2, 3, 4, 5]; track i) { <div class="sk"></div> }
+        </div>
+      } @else {
+        <ul class="people">
+          @for (p of filtered(); track id(p)) {
+            <li>
+              <a
+                [routerLink]="['/jour', date(), id(p)]"
+                class="person"
+                [class.sel]="selectedId() === id(p)"
+              >
+                <app-avatar [name]="p.name" [size]="40" />
+                <span class="p-txt">
+                  <b>{{ p.name }}</b>
+                  <small>{{ p.a[0].label }}</small>
+                </span>
+                @if (p.a.length > 1) { <span class="multi">+{{ p.a.length - 1 }}</span> }
+                @if (remember.is(p)) { <span class="star" title="Mémorisé sur cet appareil"><app-icon name="star" [size]="15" /></span> }
+              </a>
+            </li>
+          } @empty {
+            <li class="none">Aucun résultat.</li>
+          }
+        </ul>
+      }
+    }
+  }
+</aside>
+
+<section class="detail-pane">
+  <router-outlet />
+</section>

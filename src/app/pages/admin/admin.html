@@ -18,7 +18,7 @@
     }
     @default {
       <div class="who card">
-        <span>Connecté : <b>{{ user()?.email }}</b></span>
+        <span class="email">Connecté : <b>{{ user()?.email }}</b></span>
         <button class="btn btn-ghost btn-sm" (click)="logout()"><app-icon name="logout" [size]="16" /> Se déconnecter</button>
       </div>
 

@@ -10,18 +10,19 @@
     &:focus { outline: 2px solid var(--accent); border-color: transparent; } }
   .err { margin: 0; color: var(--danger); font-size: .9rem; } }
 
-.who { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.who { .email { min-width: 0; overflow-wrap: anywhere; }
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 
 .drop {
   position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
   padding: 32px 20px; border-radius: var(--r-xl); cursor: pointer;
-  background: var(--accent); color: #111; border: 2px dashed rgba(0,0,0,.25);
+  background: var(--accent); color: var(--on-accent); border: 2px dashed rgba(255,255,255,.45);
   transition: transform .12s;
   input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-  .ico { width: 58px; height: 58px; border-radius: 50%; background: #111; color: var(--accent); display: grid; place-items: center; margin-bottom: 4px; }
+  .ico { width: 58px; height: 58px; border-radius: 50%; background: #fff; color: var(--accent); display: grid; place-items: center; margin-bottom: 4px; }
   b { font-size: 1.1rem; }
   small { opacity: .75; max-width: 340px; }
-  &.over { transform: scale(1.01); border-color: #111; }
+  &.over { transform: scale(1.01); border-color: #fff; }
   &.busy { opacity: .8; cursor: progress; }
 }
 
@@ -31,6 +32,6 @@
 
 .done { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px;
   li { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 14px; padding: 10px 12px; }
-  .ok { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--accent); display: grid; place-items: center; }
-  .d { flex: 1; font-weight: 600; &::first-letter { text-transform: uppercase; } }
+  .ok { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
+  .d { flex: 1; min-width: 0; font-weight: 600; &::first-letter { text-transform: uppercase; } }
   .c { color: var(--muted); font-size: .85rem; } }

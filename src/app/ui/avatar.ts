@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { initials } from '../core/dates';
 
-const TONES = ['#FFC83D', '#111111', '#F4E3B5', '#E8E8E4', '#FFE08A', '#3A3A3A'];
+const TONES = ['#DA291C', '#111111', '#FBE5E3', '#E8E8E8', '#F6C9C4', '#3A3A3A'];
 
 /** Pastille ronde avec les initiales. */
 @Component({
@@ -29,5 +29,5 @@ export class Avatar {
     return TONES[h % TONES.length];
   });
   protected readonly bg = this.tone;
-  protected readonly fg = computed(() => (['#111111', '#3A3A3A'].includes(this.tone()) ? '#FFC83D' : '#111'));
+  protected readonly fg = computed(() => (['#DA291C', '#111111', '#3A3A3A'].includes(this.tone()) ? '#FFFFFF' : '#111'));
 }

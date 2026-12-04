@@ -15,5 +15,6 @@ export const routes: Routes = [
   },
   // Lien administrateur : …/#/admin (l'ancien …/#admin fonctionne aussi)
   { path: 'admin', loadComponent: () => import('./pages/admin/admin').then((m) => m.AdminPage), title: 'Administrateur' },
+  { path: 'reglages', loadComponent: () => import('./pages/settings/settings').then((m) => m.SettingsPage), title: 'Réglages' },
   { path: '**', redirectTo: '' },
 ];

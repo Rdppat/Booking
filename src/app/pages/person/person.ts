@@ -7,11 +7,12 @@ import { ScheduleService } from '../../core/schedule.service';
 import { Avatar } from '../../ui/avatar';
 import { DayStrip } from '../../ui/day-strip';
 import { Icon } from '../../ui/icon';
+import { SoftBreakPipe } from '../../ui/soft-break.pipe';
 
 /** Fiche d'un employé pour une journée. */
 @Component({
   selector: 'app-person',
-  imports: [RouterLink, Icon, Avatar, DayStrip],
+  imports: [RouterLink, Icon, Avatar, DayStrip, SoftBreakPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './person.html',
   styleUrl: './person.scss',
@@ -38,6 +39,8 @@ export class PersonPage {
   protected readonly knownName = signal('');
   protected readonly rel = computed(() => relativeDate(this.date()));
   protected readonly long = computed(() => longDate(this.date()));
+  /** Aujourd'hui / Demain / Hier ; sinon la date est déjà affichée sous le nom. */
+  protected readonly isRelative = computed(() => this.rel() !== this.long());
   protected readonly remembered = computed(() => {
     const me = this.remember.user();
     return !!me && personId(me) === this.id();

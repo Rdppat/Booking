@@ -11,7 +11,7 @@
 } @else {
   <header class="hero">
     <div class="hero-top">
-      <span class="pill">{{ rel() }}</span>
+      @if (isRelative()) { <span class="pill">{{ rel() }}</span> } @else { <span></span> }
       @if (person(); as p) { @if (p.mat) { <span class="mat">#{{ p.mat }}</span> } }
     </div>
     <div class="who">
@@ -24,7 +24,7 @@
     @if (person(); as p) {
       <div class="hero-stat">
         <span class="n">{{ p.a.length }}</span>
-        <span>affectation{{ p.a.length > 1 ? 's' : '' }}<br /><small>{{ p.a[0].label }}</small></span>
+        <span>affectation{{ p.a.length > 1 ? 's' : '' }}<br /><small>{{ p.a[0].label | softBreak }}</small></span>
       </div>
     }
   </header>
@@ -47,7 +47,7 @@
       @for (a of p.a; track $index) {
         <article class="task">
           <div class="task-head">
-            <h2>{{ a.label }}</h2>
+            <h2>{{ a.label | softBreak }}</h2>
             @if (a.role) {
               <span class="tag" [class.chef]="a.role === 'chef'">{{ a.role === 'chef' ? 'Chef d’équipe' : 'Coéquipier' }}</span>
             }
@@ -55,9 +55,9 @@
 
           <dl class="facts">
             @if (a.fn) { <div><dt><app-icon name="badge" [size]="16" /> Fonction</dt><dd>{{ a.fn }}</dd></div> }
-            @if (a.veh) { <div><dt><app-icon name="truck" [size]="16" /> Véhicule</dt><dd>{{ a.veh }}</dd></div> }
-            @if (a.cm) { <div><dt><app-icon name="user" [size]="16" /> Contremaître</dt><dd>{{ a.cm }}</dd></div> }
-            @if (a.zone && a.zone !== a.label) { <div><dt><app-icon name="map" [size]="16" /> Secteur</dt><dd>{{ a.zone }}</dd></div> }
+            @if (a.veh) { <div><dt><app-icon name="truck" [size]="16" /> Véhicule</dt><dd>{{ a.veh | softBreak }}</dd></div> }
+            @if (a.cm) { <div><dt><app-icon name="user" [size]="16" /> Contremaître</dt><dd>{{ a.cm | softBreak }}</dd></div> }
+            @if (a.zone && a.zone !== a.label) { <div><dt><app-icon name="map" [size]="16" /> Secteur</dt><dd>{{ a.zone | softBreak }}</dd></div> }
           </dl>
 
           @if (a.chef || a.mates?.length) {

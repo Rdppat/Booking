@@ -10,7 +10,8 @@
     &:focus { outline: 2px solid var(--accent); border-color: transparent; } }
   .err { margin: 0; color: var(--danger); font-size: .9rem; } }
 
-.who { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.who { .email { min-width: 0; overflow-wrap: anywhere; }
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 
 .drop {
   position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
@@ -32,5 +33,5 @@
 .done { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px;
   li { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 14px; padding: 10px 12px; }
   .ok { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: var(--accent); display: grid; place-items: center; }
-  .d { flex: 1; font-weight: 600; &::first-letter { text-transform: uppercase; } }
+  .d { flex: 1; min-width: 0; font-weight: 600; &::first-letter { text-transform: uppercase; } }
   .c { color: var(--muted); font-size: .85rem; } }

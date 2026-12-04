@@ -18,17 +18,19 @@
   color-scheme: light;
 }
 
+@mixin dark {
+  --bg: #0e0e0f;
+  --card: #1a1a1c;
+  --soft: #242427;
+  --line: #2e2e32;
+  --text: #f2f1ee;
+  --muted: #9b9a95;
+  --ink: #000000;
+  color-scheme: dark;
+}
+:root[data-theme='dark'] { @include dark; }
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e0e0f;
-    --card: #1a1a1c;
-    --soft: #242427;
-    --line: #2e2e32;
-    --text: #f2f1ee;
-    --muted: #9b9a95;
-    --ink: #000000;
-    color-scheme: dark;
-  }
+  :root:not([data-theme='light']) { @include dark; }
 }
 
 * { box-sizing: border-box; }

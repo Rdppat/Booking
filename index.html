@@ -2,10 +2,14 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Horaire du jour</title>
-  <link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1d5fd1">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Horaire">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root{--bg:#f4f6f9;--c:#fff;--t:#1a2332;--m:#667085;--a:#1d5fd1;--b:#e3e8ef}
 @media(prefers-color-scheme:dark){:root{--bg:#10151d;--c:#1a212c;--t:#e8edf5;--m:#9aa6b8;--a:#6ea1ff;--b:#2b3544}}
@@ -21,8 +25,12 @@ button{background:var(--a);color:#fff;border:0;font-weight:600;cursor:pointer}
 .big{font-size:1.25rem;font-weight:700}.back{width:auto;background:none;color:var(--a);padding:6px 0}
 .tag{display:inline-block;background:var(--a);color:#fff;border-radius:99px;padding:2px 10px;font-size:.8rem}
 #msg{color:var(--m)}.ok{color:#198754}.er{color:#c0392b}
-</style></head><body><main>
+#inst{margin-top:8px}#hors{display:none;background:#c0392b;color:#fff;text-align:center;padding:6px;font-size:.85rem}
+</style></head><body>
+<div id="hors">Hors ligne : dernier horaire enregistré</div>
+<main>
 <div id="app"></div>
+<button id="inst" hidden>📲 Installer l’app</button>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -39,6 +47,8 @@ const firebaseConfig={apiKey:"AIzaSyDSy169-JX-Qzev2DD4CYmZmAtJtT_8g48",
 // ================================================================
 firebase.initializeApp(firebaseConfig);
 const db=firebase.firestore(),auth=firebase.auth();
+// Garde une copie locale des horaires déjà consultés (lecture hors ligne)
+db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
 function parseSheet(g){
   const T=(r,c)=>{const v=g.get(r,c);return v==null?'':String(v).replace(/\s+/g,' ').trim()};
   const multi=new Set();
@@ -106,7 +116,9 @@ async function employe(){
   await charger();
 }
 async function charger(){
-  const d=await db.collection('jours').doc(cur).get();people=JSON.parse(d.data().json);
+  const d=await db.collection('jours').doc(cur).get();
+  if(!d.exists){$.innerHTML='<p class="er">Cet horaire n’est pas disponible hors ligne.</p>';return}
+  people=JSON.parse(d.data().json);
   $.innerHTML=`<h1>Horaire du jour</h1>
   <select id="j">${days.map(x=>`<option value="${x}"${x===cur?' selected':''}>${esc(fmt(x))}</option>`).join('')}</select>
   <div class="s"><span>🔍</span><input id="q" placeholder="Tape ton nom" autocomplete="off"></div><div id="l"></div>`;
@@ -163,4 +175,13 @@ function envoi(){
 }
 addEventListener('hashchange',()=>location.reload());
 location.hash==='#admin'?admin():employe();
+
+// ====== Application installable (PWA) ======
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const hors=document.getElementById('hors'),etat=()=>hors.style.display=navigator.onLine?'none':'block';
+addEventListener('online',etat);addEventListener('offline',etat);etat();
+let invite=null;const inst=document.getElementById('inst');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();invite=e;inst.hidden=false});
+inst.onclick=async()=>{if(!invite)return;invite.prompt();await invite.userChoice;invite=null;inst.hidden=true};
+addEventListener('appinstalled',()=>inst.hidden=true);
 </script></body></html>

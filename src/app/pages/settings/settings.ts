@@ -63,7 +63,7 @@ import { Icon } from '../../ui/icon';
     .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--soft);padding:5px;border-radius:99px}
     .seg button{display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;color:var(--text);
       padding:10px 4px;border-radius:99px;cursor:pointer;font-weight:500;min-width:0}
-    .seg button.on{background:var(--accent);color:#111;font-weight:600}
+    .seg button.on{background:var(--accent);color:var(--on-accent);font-weight:600}
     @media (max-width:400px){.seg app-icon{display:none}}
     .seg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .me{display:flex;align-items:center;gap:12px}
@@ -71,7 +71,7 @@ import { Icon } from '../../ui/icon';
     .me-txt b,.row-txt b{overflow-wrap:anywhere}
     small{color:var(--muted);font-size:.82rem}
     .row{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
-    .ico{width:38px;height:38px;border-radius:12px;background:var(--accent);color:#111;display:grid;place-items:center;flex:none}
+    .ico{width:38px;height:38px;border-radius:12px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none}
   `,
 })
 export class SettingsPage {

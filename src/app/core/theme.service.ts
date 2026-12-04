@@ -31,7 +31,7 @@ export class ThemeService {
     if (c === 'auto') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme', c);
     const dark = c === 'dark' || (c === 'auto' && this.media.matches);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0e0e0f' : '#ffc21a');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0e0e0f' : '#da291c');
   }
 
   private read(): ThemeChoice {

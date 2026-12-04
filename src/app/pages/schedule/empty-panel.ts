@@ -17,7 +17,7 @@ import { Icon } from '../../ui/icon';
     :host{display:block;height:100%}
     .empty{height:100%;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
       border:1.5px dashed var(--line);border-radius:var(--r-lg);color:var(--muted);padding:32px}
-    .ico{width:64px;height:64px;border-radius:50%;background:var(--accent);color:#111;display:grid;place-items:center;margin-bottom:14px}
+    .ico{width:64px;height:64px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;margin-bottom:14px}
     h2{color:var(--text);margin:0 0 6px;font-size:1.2rem}
     p{margin:0;max-width:280px}
   `,

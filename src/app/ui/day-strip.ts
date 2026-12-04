@@ -52,8 +52,9 @@ import { dayNumber, shortWeekday, todayIso } from '../core/dates';
     .wd{font-size:.7rem;color:var(--muted);text-transform:capitalize}
     .n{font-size:1.1rem;font-weight:700}
     .today{border-color:var(--accent)}
-    .sel{background:var(--ink);border-color:var(--ink);color:#fff}
-    .sel .wd{color:#bbb}
+    .sel{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+    .sel .wd{color:rgba(255,255,255,.8)}
+    .sel .dot{background:var(--on-accent)}
     .off{opacity:.45}
     .dot{position:absolute;bottom:7px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
   `,

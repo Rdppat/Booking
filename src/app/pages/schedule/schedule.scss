@@ -48,13 +48,13 @@
   .me-txt { flex: 1; display: flex; flex-direction: column; min-width: 0; }
   small { color: #aaa; font-size: .78rem; }
   b { font-size: 1.02rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .go { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: #111; display: grid; place-items: center; }
+  .go { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; }
 }
 .hint { margin: -6px 4px 0; font-size: .85rem; color: var(--muted); }
 
 .summary {
   background: var(--accent);
-  color: #111;
+  color: var(--on-accent);
   border-radius: var(--r-lg);
   padding: 16px 18px;
   display: flex; justify-content: space-between; align-items: flex-end;
@@ -87,7 +87,7 @@
   b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   small { color: var(--muted); font-size: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .multi { font-size: .75rem; font-weight: 600; background: var(--soft); border-radius: 99px; padding: 2px 8px; }
-  .star { color: var(--accent-strong); }
+  .star { color: var(--accent); }
 }
 .none, .msg { color: var(--muted); padding: 16px; text-align: center; }
 .msg { display: flex; flex-direction: column; gap: 12px; align-items: center; }

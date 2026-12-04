@@ -47,6 +47,11 @@ import { Icon } from '../../ui/icon';
         }
       </section>
 
+      <section class="card about">
+        <img src="logo-rdp-pat.png" alt="Rivière-des-Prairies–Pointe-aux-Trembles, Montréal" />
+        <p class="sub">Horaire du jour · Arrondissement de Rivière-des-Prairies–Pointe-aux-Trembles</p>
+      </section>
+
       <a class="card row" routerLink="/admin">
         <span class="ico"><app-icon name="lock" [size]="18" /></span>
         <span class="row-txt"><b>Espace administrateur</b><small>Publier le fichier Excel de la semaine</small></span>
@@ -71,6 +76,8 @@ import { Icon } from '../../ui/icon';
     .me-txt b,.row-txt b{overflow-wrap:anywhere}
     small{color:var(--muted);font-size:.82rem}
     .row{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+    .about{display:flex;flex-direction:column;align-items:center;text-align:center}
+    .about img{width:100%;max-width:300px;height:auto;background:#fff;border-radius:14px;padding:10px 14px}
     .ico{width:38px;height:38px;border-radius:12px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none}
   `,
 })

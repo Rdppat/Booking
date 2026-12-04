@@ -14,10 +14,11 @@ import { Icon } from './ui/icon';
     }
     <header class="top">
       <a class="brand" routerLink="/" aria-label="Accueil">
-        <span class="logo"><app-icon name="calendar" [size]="18" /></span>
-        <span class="name">Horaire<small><span class="long">Rivière-des-Prairies–Pointe-aux-Trembles</span><span class="short">RDP–PAT</span></small></span>
+        <img class="logo" src="icons/icon-192.png" alt="" width="38" height="38" />
+        <span class="name">Horaire<small>RDP–PAT</small></span>
       </a>
       <div class="actions">
+        <img class="borough" src="logo-rdp-pat.png" alt="Rivière-des-Prairies–Pointe-aux-Trembles, Montréal" height="52" />
         @if (install.canPrompt()) {
           <button class="btn btn-dark btn-sm" (click)="install.prompt()"><app-icon name="download" [size]="16" /> Installer</button>
         } @else if (install.isIos && !install.standalone) {
@@ -41,12 +42,12 @@ import { Icon } from './ui/icon';
     .actions{display:flex;align-items:center;gap:8px}
     .gear{width:40px;height:40px;background:var(--card);border:1px solid var(--line);color:var(--text)}
     .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;color:var(--text);text-decoration:none}
-    .logo{width:36px;height:36px;border-radius:11px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;flex:none}
+    .logo{width:38px;height:38px;border-radius:11px;flex:none;display:block}
     .name{display:flex;flex-direction:column;line-height:1.1}
     .name small{font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:.02em}
     .brand,.name{min-width:0}
-    .short{display:none}
-    @media (max-width:520px){.long{display:none}.short{display:inline}}
+    .borough{height:52px;width:auto;border-radius:12px;background:#fff;padding:4px 8px;display:none}
+    @media (min-width:700px){.borough{display:block}.name small{display:none}}
     .ios-hint{max-width:calc(var(--maxw) - 2 * var(--pad));margin:6px auto 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
     .ios-hint p{margin:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
     @media (max-width: 899px){ .ios-hint{margin:6px var(--pad) 0} }
